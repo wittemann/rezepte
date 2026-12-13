@@ -30,8 +30,8 @@
   "dependencies": {
     "@astrojs/preact": "^6.0.5",
     "@astrojs/vercel": "^11.0.17",
-    "@sentry/astro": "^11.4.0",
-    "@sentry/node": "^11.4.0",
+    "@sentry/astro": "^11.27.0",
+    "@sentry/node": "^11.27.0",
     "@sentry/replay": "^11.4.0",
     "@vercel/functions": "^3.10.5",
     "astro": "^7.4.4",
