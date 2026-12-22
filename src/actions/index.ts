@@ -69,8 +69,8 @@ export const server = {
   }),
 
   /**
-   * Adds the photo from the last step of cooking mode to a recipe. The browser sends it already
-   * shrunk to a JPEG, as base64 text; anything else is refused.
+   * Adds a photo to a recipe, from the recipe page or the last step of cooking mode. The browser
+   * sends it already shrunk to a JPEG, as base64 text; anything else is refused.
    */
   addPhoto: defineAction({
     input: z.object({

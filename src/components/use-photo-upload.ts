@@ -1,5 +1,5 @@
-// Takes the photo of the last cooking mode step: shrinks it in the browser, sends it to the
-// addPhoto action and keeps a preview to show while and after it uploads.
+// Adds a photo to a recipe (last cooking step, recipe header card): shrinks it in the browser,
+// sends it to the addPhoto action and keeps a preview to show while and after it uploads.
 import { actions } from 'astro:actions';
 import { useEffect, useState } from 'preact/hooks';
 import { resizePhoto } from './resize-photo.ts';

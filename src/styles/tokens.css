@@ -31,6 +31,8 @@
   --star-outline: #2b2118;
   /* Empty rating star on a pastel card */
   --star-empty-on-pastel: rgb(255 255 255 / 60%);
+  /* Dashed photo button on a pastel card, the same in dark mode */
+  --sunk-on-pastel: rgb(255 255 255 / 60%);
 
   /*
    * Pastels: oklch(L 0.09 hue), one hue per category and meal.

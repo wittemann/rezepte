@@ -240,6 +240,14 @@ Send a recipe as plain text to someone without the password, per [ADR 0015](deci
 - [x] Check on the iPhone with the real button (once deployed), in Safari and the home-screen app; then set ADR 0015 to Accepted (or adjust it) **(owner)**
 - [x] E2E: with `navigator.share` stubbed, the button passes a text that starts with the page's title and contains „Zutaten“ (read-only) · `sonnet`
 
+## 17. Add a photo on the recipe page
+
+For recipes without a photo, without going through cooking mode first. Design: `design/README.md`, section „11. Foto hinzufügen“.
+
+- [x] Design for the button's place and its states, handoff in `design/photo/`, noted in [05-design-integration](specs/05-design-integration.md)
+- [x] Button in the header card: pick, upload, photo in its place; cooking mode then doesn't ask again · `opus`
+- [x] E2E: a failed save brings the button back (read-only) · `opus`
+
 ## Later (not v1)
 
 See "Later" in [01-requirements](specs/01-requirements.md): logout button, offline use, a lighter outline for Maulti in dark mode.

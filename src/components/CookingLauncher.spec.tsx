@@ -25,13 +25,17 @@ beforeEach(() => {
   page.append(link);
   container = document.createElement('div');
   document.body.append(page, container);
+  renderLauncher(true);
+});
+
+function renderLauncher(hasPhoto: boolean) {
   act(() => {
     render(
       <CookingLauncher
         recipeId="recX1"
         recipeHref={RECIPE_HREF}
         cookHref={COOK_HREF}
-        hasPhoto
+        hasPhoto={hasPhoto}
         steps={[{ text: 'Zwiebeln würfeln.' }]}
         ingredients={parseIngredients('200 g Mehl')}
         servings={4}
@@ -39,7 +43,7 @@ beforeEach(() => {
       container,
     );
   });
-});
+}
 
 afterEach(() => {
   render(null, container);
@@ -97,6 +101,24 @@ describe('CookingLauncher', () => {
     const sheet = container.querySelector('dialog')!;
     expect(sheet.querySelector('h2')?.textContent).toBe('Zutaten · 2 Portionen');
     expect(sheet.querySelector('li')?.textContent).toBe('100 gMehl');
+  });
+
+  it('asks for a photo only when none was added on the recipe page', () => {
+    renderLauncher(false);
+    const goToLastStep = () =>
+      act(() => {
+        [...container.querySelectorAll('button')].find((b) => b.textContent === 'Weiter')!.click();
+      });
+    clickLink();
+    goToLastStep();
+    expect(container.querySelector('input[type="file"]')).not.toBeNull();
+
+    goBack();
+    page.append(Object.assign(document.createElement('div'), { id: 'photo' }));
+    page.querySelector('#photo')!.setAttribute('data-photo-added', '');
+    clickLink();
+    goToLastStep();
+    expect(container.querySelector('input[type="file"]')).toBeNull();
   });
 
   it('leaves a click with a modifier key to the browser (new tab)', () => {

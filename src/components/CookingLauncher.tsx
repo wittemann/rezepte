@@ -25,10 +25,13 @@ type Props = {
 
 /** Marks the content of the recipe page, which is hidden while cooking. */
 const RECIPE_PAGE_SELECTOR = '[data-recipe-page]';
+/** Set by AddPhoto once a photo was picked on the recipe page. */
+const PHOTO_ADDED_SELECTOR = '[data-photo-added]';
 
-export default function CookingLauncher({ cookHref, ...cookingProps }: Props) {
+export default function CookingLauncher({ cookHref, hasPhoto, ...cookingProps }: Props) {
   const [open, setOpen] = useState(false);
   const [chosenServings, setChosenServings] = useState<number>();
+  const [photoAdded, setPhotoAdded] = useState(false);
   const scrollYRef = useRef(0);
   const reloadOnCloseRef = useRef(false);
 
@@ -64,6 +67,7 @@ export default function CookingLauncher({ cookHref, ...cookingProps }: Props) {
 
     function openCooking() {
       setChosenServings(parseServings(new URLSearchParams(location.search).get(SERVINGS_PARAM)));
+      setPhotoAdded(document.querySelector(PHOTO_ADDED_SELECTOR) !== null);
       setOpen(true);
     }
 
@@ -92,6 +96,11 @@ export default function CookingLauncher({ cookHref, ...cookingProps }: Props) {
   }
 
   return open ? (
-    <CookingMode {...cookingProps} chosenServings={chosenServings} onClose={close} />
+    <CookingMode
+      {...cookingProps}
+      hasPhoto={hasPhoto || photoAdded}
+      chosenServings={chosenServings}
+      onClose={close}
+    />
   ) : null;
 }

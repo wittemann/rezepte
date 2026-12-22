@@ -1,0 +1,45 @@
+/* The dashed photo button (design/README.md, "Kochmodus: „Wie war’s?“" and "11. Foto hinzufügen") */
+
+/* The file input covers the label, so it can be focused with the keyboard and tapped directly */
+.pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-s);
+  height: var(--button-height-medium);
+  background: var(--sunk);
+  border: 2.5px dashed var(--outline);
+  border-radius: var(--radius-pill);
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 800;
+}
+
+.pick:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.onPastel {
+  background: var(--sunk-on-pastel);
+  border-color: var(--on-pastel);
+}
+
+.icon {
+  flex: none;
+  width: 1.375rem; /* 22px */
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}

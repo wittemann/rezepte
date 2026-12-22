@@ -25,6 +25,7 @@ v1 scope decided from the design handoff (2026-09-26). Screen details: `design/R
 **Recipe detail**
 
 - Header with category color, optional photo, source link, time and calorie stickers
+- Without a photo, the header has a button „Foto hinzufügen“ (after v1): pick or take one, it uploads right away ([ADR 0005](../decisions/0005-image-handling.md))
 - Serving scaler: amounts in the ingredient text are recalculated (rules in [03-data-model](03-data-model.md))
 - Steps with sections and hints; notes expandable
 - Recipes without instructions are shown as ideas with "Rezept ergänzen"

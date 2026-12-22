@@ -154,6 +154,16 @@ Ein Rezept als Text an jemanden ohne Passwort schicken, über das Teilen-Menü v
 - Ohne Teilen-Menü (manche Desktop-Browser): Text in die Zwischenablage, dann Toast wie beim Herz und bei Bring! (Pille `ink`/`bg`, über dem CTA) mit Haken: „Rezept kopiert. Du kannst es jetzt einfügen.“
 - Kopieren fehlgeschlagen: Toast ohne Haken: „Kopieren hat nicht geklappt. Bitte versuch es noch mal.“
 
+### 11. Foto hinzufügen (Ergänzung 2026-12-22)
+Ein Foto direkt auf der Rezeptseite ergänzen, ohne durch den Kochmodus zu gehen. Design-Dateien: `photo/` (Variante A von zweien).
+
+- Nur bei Rezepten ohne Foto. In der Kopfkarte genau dort, wo sonst das Foto sitzt (unter den runden Buttons, über der Kategorie).
+- Gestrichelter Button wie im Kochmodus: volle Breite, 54px, Radius Pille, Rand 2.5px dashed `#2b2118`, Fläche Weiß 60 % (hell und dunkel), Kamera-Icon 22px (Stroke 2.4), „Foto hinzufügen“ (17/800).
+- Öffnet nicht direkt die Kamera: iOS fragt, ob Mediathek, Kamera oder Datei.
+- Speichert: Das Foto ersetzt den Button (200px, Radius 24, wie jedes Foto), unten mittig eine Pille `#2b2118`/weiß „Foto wird gespeichert …“ (14/700).
+- Gespeichert: Foto bleibt, Toast „Danke, das Foto ist gespeichert!“. Der Kochmodus fragt danach nicht mehr nach einem Foto.
+- Fehler: Button kommt zurück als „Nochmal versuchen“, darüber „Das Foto konnte nicht gespeichert werden. Versuch es nochmal.“ (14/700).
+
 ### 0. Login (vor allen anderen Screens)
 Zweck:
 Einfacher Schutz für Familie und Freunde: ein gemeinsames Passwort, kein Benutzername.

@@ -47,6 +47,12 @@ describe('RecipeHeader', () => {
     expect(document.querySelector('img')?.getAttribute('src')).toBe('/img/recX1/attA?size=large');
   });
 
+  it('offers to add a photo only when there is none', async () => {
+    expect((await renderHeader()).querySelector('input[type="file"]')).not.toBeNull();
+    const document = await renderHeader({ images: [{ id: 'attA', url: '/img/recX1/attA' }] });
+    expect(document.querySelector('input[type="file"]')).toBeNull();
+  });
+
   it('links the source when the recipe has a link, else shows it as text', async () => {
     const linked = await renderHeader({ source: 'Chefkoch', sourceUrl: 'https://example.test/r' });
     expect(linked.querySelector('.source')?.textContent?.replace(/\s+/g, ' ').trim()).toBe(

@@ -1,0 +1,44 @@
+/* The photo's place in the recipe header card (design/README.md, "11. Foto hinzufügen") */
+
+.slot {
+  position: relative;
+}
+
+/* Same look as the photo in RecipeHeader.astro */
+.photo {
+  height: var(--recipe-photo-height);
+  overflow: hidden;
+  background: var(--sunk);
+  border: var(--border);
+  border-radius: var(--radius-l);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.uploading {
+  position: absolute;
+  bottom: var(--space-m);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  padding: var(--space-xs) var(--space-xl);
+  background: var(--on-pastel);
+  color: var(--white);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 700;
+  text-align: center;
+}
+
+.failed {
+  margin-bottom: var(--space-xs);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 700;
+  line-height: 1.4;
+}

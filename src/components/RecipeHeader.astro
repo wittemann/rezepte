@@ -1,10 +1,12 @@
 ---
 // Header card of the recipe page (design/README.md, "Rezept-Detail"): back, calendar, heart, "Bearbeiten",
-// optional photo, category, title, source, rating stars and Maulti. The card has the color of the category.
+// photo or the button to add one, category, title, source, rating stars and Maulti. The card has the
+// color of the category.
 import type { Recipe } from '../lib/recipes/recipe.ts';
 import { categoryName } from '../lib/recipes/fields.ts';
 import { isFavorite } from '../lib/recipes/favorites.ts';
 import { sizedImageUrl } from '../lib/recipes/image-source.ts';
+import AddPhoto from './AddPhoto.tsx';
 import Button from './Button.astro';
 import CalendarButton from './CalendarButton.tsx';
 import FavoriteButton from './FavoriteButton.tsx';
@@ -46,7 +48,11 @@ const cardColor = `var(--pastel-cat-${categoryName(recipe.category)})`;
       </Button>
     </div>
   </div>
-  {photoUrl && <img class="photo" src={photoUrl} alt="" fetchpriority="high" />}
+  {photoUrl ? (
+    <img class="photo" src={photoUrl} alt="" fetchpriority="high" />
+  ) : (
+    <AddPhoto client:load recipeId={recipe.id} />
+  )}
   {recipe.category && (
     <div class="category">
       <Pill>{recipe.category}</Pill>

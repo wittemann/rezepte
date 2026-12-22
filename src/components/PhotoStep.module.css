@@ -27,30 +27,3 @@
 .failed {
   color: var(--accent);
 }
-
-/* The file input covers the label, so it can be focused with the keyboard and tapped directly */
-.pick {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: var(--button-height-medium);
-  background: var(--sunk);
-  border: 2.5px dashed var(--outline);
-  border-radius: var(--radius-pill);
-  font-size: 1.0625rem; /* 17px */
-  font-weight: 800;
-}
-
-.pick:focus-within {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-}
-
-.input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
-  cursor: pointer;
-}
