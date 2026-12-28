@@ -115,6 +115,23 @@ describe('scaleQuantity', () => {
     expect(scaleQuantity({ min: 1, max: 1.2, rest: 'Ei' }, 0.5)).toEqual({ min: 0.5, rest: 'Ei' });
   });
 
+  it.each<[Quantity, number, string]>([
+    [{ min: 1, unit: 'kg', rest: 'Mehl' }, 30 / 25, '1200 g'],
+    [{ min: 1, unit: 'kg', rest: 'Mehl' }, 1 / 3, '333 g'],
+    [{ min: 1.5, unit: 'l', rest: 'Wasser' }, 26 / 25, '1560 ml'],
+    [{ min: 1, max: 1.5, unit: 'kg', prefix: 'ca.', rest: 'Mehl' }, 1.2, 'ca. 1200–1800 g'],
+  ])('switches %j × %s to the finer unit instead of rounding', (given, factor, text) => {
+    expect(formatQuantity(scaleQuantity(given, factor))).toBe(text);
+  });
+
+  it.each<[Quantity, number, string]>([
+    [{ min: 1, unit: 'kg', rest: 'Mehl' }, 2, '2 kg'],
+    [{ min: 1.5, unit: 'l', rest: 'Wasser' }, 0.5, '¾ l'],
+    [{ min: 1.2, unit: 'kg', rest: 'Mehl' }, 1, '1,2 kg'],
+  ])('keeps kg and l for %j × %s, which needs no rounding', (given, factor, text) => {
+    expect(formatQuantity(scaleQuantity(given, factor))).toBe(text);
+  });
+
   it('does not change the given quantity', () => {
     scaleQuantity(quantity, 2);
     expect(quantity.min).toBe(2);

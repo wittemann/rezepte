@@ -12,6 +12,10 @@ const WHOLE_STEPS_FROM = 2;
 /** Scaled amounts from here on are rounded to whole numbers ("237,5 g" → "238 g"). */
 const WHOLE_AMOUNTS_FROM = 20;
 
+/** Units too coarse for ¼ steps: ¼ kg is 250 g. An amount that would be rounded uses the finer one. */
+const FINER_UNITS: Record<string, string> = { kg: 'g', l: 'ml' };
+const FINER_UNITS_PER_UNIT = 1000;
+
 const QUARTER_SIGNS: Record<number, string> = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
 
 /** The query parameter that takes the servings chosen on the recipe page to cooking mode. */
@@ -50,8 +54,12 @@ export function previousServings(servings: number) {
   return Math.max(MIN_SERVINGS, servings - 0.5);
 }
 
-/** The quantity with min and max scaled and rounded. Unit, prefix and rest stay as they are. */
-export function scaleQuantity(quantity: Quantity, factor: number) {
+/**
+ * The quantity with min and max scaled and rounded. Prefix and rest stay as they are, and so does
+ * the unit, unless kg or l would be rounded: 1 kg × 1.2 is "1200 g", not "1¼ kg".
+ */
+export function scaleQuantity(baseQuantity: Quantity, factor: number) {
+  const quantity = needsFinerUnit(baseQuantity, factor) ? inFinerUnit(baseQuantity) : baseQuantity;
   const scaled: Quantity = { ...quantity, min: scaleAmount(quantity.min, factor) };
   if (quantity.max !== undefined) {
     const max = scaleAmount(quantity.max, factor);
@@ -60,6 +68,26 @@ export function scaleQuantity(quantity: Quantity, factor: number) {
     else scaled.max = max;
   }
   return scaled;
+}
+
+/** Whether the quantity is in kg or l and scaling would round it by a gram or millilitre or more. */
+function needsFinerUnit({ min, max = min, unit = '' }: Quantity, factor: number) {
+  if (!(unit in FINER_UNITS)) return false;
+  return [min, max].some((amount) => {
+    const roundedBy = Math.abs(scaleAmount(amount, factor) - amount * factor);
+    return roundedBy * FINER_UNITS_PER_UNIT >= 1;
+  });
+}
+
+/** A quantity in kg or l as g or ml. */
+function inFinerUnit(quantity: Quantity) {
+  const finer: Quantity = {
+    ...quantity,
+    min: quantity.min * FINER_UNITS_PER_UNIT,
+    unit: FINER_UNITS[quantity.unit ?? ''],
+  };
+  if (quantity.max !== undefined) finer.max = quantity.max * FINER_UNITS_PER_UNIT;
+  return finer;
 }
 
 /**
