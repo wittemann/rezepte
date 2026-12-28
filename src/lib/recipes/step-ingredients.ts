@@ -53,6 +53,9 @@ const EQUIPMENT_LINE = /Backpapier|für (?:die|das) \S*(?:Form|Schüssel|Blech)/
 const ALL_INGREDIENTS =
   /(?:[Aa]lle[nr]?|(?:[Dd]ie|den) (?:übrigen|restlichen))\s+(?:[a-zäöüß]+\s+)*([A-ZÄÖÜ][a-zäöüß]*)?(?:Z|z)utaten/;
 
+/** „Alles vermischen“ at the start of a recipe; later on it means what is already in the bowl. */
+const EVERYTHING = /^Alles\s/;
+
 // The words right before a name: „die Hälfte der weichen Butter“, „das restliche Mehl“
 const ADJECTIVES = String.raw`((?:[a-zäöüß]+\s+){0,2})$`;
 const OF = String.raw`\s+(?:des|der|vom|von)\s+`;
@@ -236,11 +239,12 @@ function choose(
   return left.length === 1 ? left : [];
 }
 
-/** The lines meant by „alle Zutaten“ or „alle Teigzutaten“ that no step has used yet. */
+/** The lines meant by „alle Zutaten“, „alle Teigzutaten“ or „Alles“ that no step has used yet. */
 function findGroup(step: { text: string; section?: string }, candidates: Candidate[]) {
   const match = ALL_INGREDIENTS.exec(step.text);
-  if (!match) return [];
-  const groupName = match[1] ?? step.section ?? '';
+  const startsWithEverything = EVERYTHING.test(step.text) && candidates.every(({ used }) => !used);
+  if (!match && !startsWithEverything) return [];
+  const groupName = match?.[1] ?? step.section ?? '';
   const inGroup = candidates.filter(({ heading }) => namesHeading(groupName, heading));
   const hasHeadings = candidates.some(({ heading }) => heading !== '');
   // With several groups and none named, it isn't clear which one is meant

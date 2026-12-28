@@ -148,6 +148,16 @@ describe('matchStepIngredients', () => {
       expect(match(groups, steps)).toEqual([['10 g Hefe'], ['200 g Mehl']]);
     });
 
+    it('takes everything for „Alles“ in the first step, but not later on', () => {
+      expect(match('200 g Mehl\n2 Eier', ['Alles vermischen.'])).toEqual([
+        ['200 g Mehl', '2 Eier'],
+      ]);
+      expect(match('200 g Mehl\n2 Eier', ['Mehl sieben.', 'Alles vermischen.'])).toEqual([
+        ['200 g Mehl'],
+        [],
+      ]);
+    });
+
     it('takes nothing when it is not clear which group is meant', () => {
       expect(match(groups, ['Alle Zutaten bereitstellen.'])).toEqual([[]]);
     });

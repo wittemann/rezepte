@@ -256,6 +256,7 @@ Cooking mode shows below each step what it uses, so nobody has to remember the a
 - [x] Pure function: steps + ingredients → ingredients per step, with parts („80 % des Mehls“, „das restliche Mehl“), with unit tests · `opus`
 - [x] Rows below the step text, scaled to the chosen servings; Maulti shrinks for long lists · `opus`
 - [x] E2E: a step shows its ingredients (read-only) · `opus`
+- [x] „Alles vermischen“ as the first step shows all ingredients · `opus`
 
 ## Later (not v1)
 
