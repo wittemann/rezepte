@@ -56,13 +56,19 @@ for (const colorScheme of ['light', 'dark'] as const) {
   });
 }
 
-test('no screen scrolls sideways with large text', async ({ page }) => {
-  await login(page);
-  for (const screen of await screens(page)) {
-    await page.goto(screen);
-    await page.addStyleTag({ content: `html { font-size: ${LARGE_TEXT} !important; }` });
-    // A page wider than the screen widens the layout viewport on a phone
-    const width = await page.evaluate(() => document.documentElement.scrollWidth);
-    expect(width, screen).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0);
-  }
-});
+for (const [name, viewport] of [
+  ['upright', undefined],
+  ['held sideways', { width: 844, height: 390 }],
+] as const) {
+  test(`no screen scrolls sideways with large text, phone ${name}`, async ({ page }) => {
+    if (viewport) await page.setViewportSize(viewport);
+    await login(page);
+    for (const screen of await screens(page)) {
+      await page.goto(screen);
+      await page.addStyleTag({ content: `html { font-size: ${LARGE_TEXT} !important; }` });
+      // A page wider than the screen widens the layout viewport on a phone
+      const width = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(width, screen).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0);
+    }
+  });
+}
