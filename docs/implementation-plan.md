@@ -266,6 +266,7 @@ Design: `design/README.md`, section „13. Querformat“.
 
 - [x] Design, handoff in `design/landscape/`
 - [x] Cooking mode: one bar on top, step left, ingredients right, with an E2E test · `opus`
+- [x] Recipe page in two columns, smaller cook button · `opus`
 - [ ] Check on the iPhone, in Safari and the home-screen app **(owner)**
 
 ## Later (not v1)
