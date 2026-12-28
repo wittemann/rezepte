@@ -1,0 +1,30 @@
+/* A checkbox with our outline and tick (design/README.md, "Auf die Einkaufsliste") */
+
+.checkbox {
+  flex: none;
+  appearance: none;
+  display: grid;
+  place-content: center;
+  width: 1.75rem; /* 28px */
+  height: 1.75rem;
+  margin: 0;
+  background: var(--surface);
+  border: var(--border-thick);
+  border-radius: 0.5625rem; /* 9px */
+  cursor: pointer;
+}
+
+.checkbox:checked {
+  background: var(--accent);
+}
+
+/* The tick: two borders of a rotated box, in the on-accent color */
+.checkbox:checked::after {
+  content: '';
+  width: 0.4375rem; /* 7px */
+  height: 0.8125rem; /* 13px */
+  margin-top: -0.1875rem;
+  border: solid var(--on-accent);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}

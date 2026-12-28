@@ -258,6 +258,7 @@ Cooking mode shows below each step what it uses, so nobody has to remember the a
 - [x] E2E: a step shows its ingredients (read-only) · `opus`
 - [x] „Alles vermischen“ as the first step shows all ingredients · `opus`
 - [x] Continue at the same step after closing or reloading, with an E2E test · `opus`
+- [x] Tick off a step's ingredients: design, checkboxes, remembered with the step, E2E · `opus`
 
 ## Later (not v1)
 

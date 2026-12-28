@@ -167,11 +167,12 @@ Ein Foto direkt auf der Rezeptseite ergänzen, ohne durch den Kochmodus zu gehen
 ### 12. Zutaten pro Schritt (Ergänzung 2026-12-28)
 Im Kochmodus stehen unter jedem Schritt die Zutaten, die er braucht. Design-Dateien: `step-ingredients/` (Variante A von zweien).
 
-- In der Schrittkarte zwischen Text und „Wischen für den nächsten Schritt“: Linie 2px `line`, Titel „Dafür brauchst du“ (13/800 `muted`), dann Zeilen wie in der Zutatenliste (Menge fett links, 80px; 16px; gepunktete Linie dazwischen), Zeilenabstand 5px.
+- In der Schrittkarte zwischen Text und „Wischen für den nächsten Schritt“: Linie 2px `line`, Titel „Dafür brauchst du“ (13/800 `muted`), dann Zeilen wie in der Zutatenliste (Menge fett, 80px; 16px; gepunktete Linie dazwischen), davor ein Kästchen wie auf der Bring!-Liste (28px, Radius 9), Zeile mindestens 44px hoch.
+- Abhaken: Die ganze Zeile ist antippbar. Abgehakt: Kästchen `accent` mit Haken, Text `muted` und durchgestrichen (2px). Im Dunkelmodus hat das leere Kästchen eine Kontur in `muted`.
 - Mengen für die gewählten Portionen.
 - Teilmenge: „800 g | Mehl von 1 kg“, später „200 g | Mehl Rest von 1 kg“, der Zusatz in `muted`/600. Ist der Rest nicht berechenbar, bleibt die Menge leer.
 - Schritt ohne Zutaten: wie bisher, ohne Titel.
-- Maulti macht Platz: 150px, ab 4 Zutaten 110px, ab 6 Zutaten 60px.
+- Maulti macht Platz: 150px, bei 3 Zutaten 110px, ab 4 Zutaten 80px, ab 6 Zutaten ohne Maulti.
 
 ### 0. Login (vor allen anderen Screens)
 Zweck:

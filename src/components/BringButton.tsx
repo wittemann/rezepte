@@ -14,6 +14,7 @@ import {
 import BottomSheet from './BottomSheet.tsx';
 import Toast from './Toast.tsx';
 import styles from './BringButton.module.css';
+import checkboxStyles from './Checkbox.module.css';
 import { TEXT } from './BringButton.texts.ts';
 
 type Props = {
@@ -123,7 +124,7 @@ export default function BringButton({ recipeId, ingredients, servings, baseServi
                   <label class={styles.row}>
                     <input
                       type="checkbox"
-                      class={styles.checkbox}
+                      class={checkboxStyles.checkbox}
                       checked={picked.includes(index)}
                       disabled={sending}
                       onChange={() => toggle(index)}

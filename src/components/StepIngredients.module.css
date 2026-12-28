@@ -7,7 +7,6 @@
 }
 
 .title {
-  margin-bottom: 0.125rem; /* 2px */
   color: var(--muted);
   font-family: inherit;
   font-size: 0.8125rem; /* 13px */
@@ -20,14 +19,33 @@
   list-style: none;
 }
 
-.item {
-  display: flex;
-  gap: var(--space-m);
-  padding: 0.3125rem 0; /* 5px */
-}
-
 .item:not(:last-child) {
   border-bottom: 2px dotted var(--line);
+}
+
+/* The whole row toggles its checkbox */
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  min-height: var(--touch-target);
+  padding: 0.25rem 0; /* 4px */
+  cursor: pointer;
+}
+
+.row:has(:checked) {
+  color: var(--muted);
+}
+
+.row:has(:checked) :is(.amount, .name) {
+  text-decoration: line-through 2px;
+}
+
+/* The outline color hardly shows on the dark card */
+@media (prefers-color-scheme: dark) {
+  .checkbox:not(:checked) {
+    border-color: var(--muted);
+  }
 }
 
 .amount {

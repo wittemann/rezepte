@@ -22,7 +22,7 @@ import { TEXT } from './CookingMode.texts.ts';
 import { TEXT as RATING_TEXT } from './RatingStep.texts.ts';
 import Maulti from './Maulti.tsx';
 import Toast from './Toast.tsx';
-import { useCookingStep } from './use-cooking-step.ts';
+import { useCookingProgress } from './use-cooking-progress.ts';
 import { usePhotoUpload } from './use-photo-upload.ts';
 import { useRating } from './use-rating.ts';
 import { useWakeLock } from './use-wake-lock.ts';
@@ -69,7 +69,10 @@ export default function CookingMode({
   const photo = usePhotoUpload(recipeId);
   const rating = useRating(recipeId, initialRating);
   const stepCount = steps.length + 1; // the cooking steps and „Wie war’s?“
-  const { stepIndex, goToPrevious, goToNext } = useCookingStep(recipeId, stepCount);
+  const { stepIndex, goToPrevious, goToNext, isTicked, toggleTicked } = useCookingProgress(
+    recipeId,
+    stepCount,
+  );
   const isFirst = stepIndex === 0;
   const isLast = stepIndex === stepCount - 1;
   const step = isLast ? undefined : steps[stepIndex];
@@ -77,6 +80,7 @@ export default function CookingMode({
   const label = step
     ? [TEXT.stepLabel(stepIndex + 1, steps.length), step.section].filter(Boolean).join(' · ')
     : RATING_TEXT.label;
+  const maulti = maultiLook(step, hasPhoto, rating.rating);
   const finished = rating.rating !== undefined || photo.status === 'saved';
 
   function handleClose(event: MouseEvent) {
@@ -137,14 +141,22 @@ export default function CookingMode({
       </header>
 
       <main class={styles.main}>
-        <Maulti {...maultiLook(step, hasPhoto, rating.rating)} />
+        {maulti && <Maulti {...maulti} />}
         <section class={styles.card}>
           <h1 class={styles.label}>{label}</h1>
           {step ? (
             <>
               <p class={styles.text}>{step.text}</p>
               {step.ingredients.length > 0 && (
-                <StepIngredients ingredients={step.ingredients} factor={factor} />
+                // The key gives each step its own rows: a mouse swipe that starts and ends on a
+                // row would otherwise tick the next step's row in its place
+                <StepIngredients
+                  key={stepIndex}
+                  ingredients={step.ingredients}
+                  factor={factor}
+                  isTicked={isTicked}
+                  onToggle={toggleTicked}
+                />
               )}
             </>
           ) : (
@@ -214,19 +226,23 @@ export default function CookingMode({
 }
 
 /**
- * Maulti cooks during the steps, smaller when many ingredients need the room. On „Wie war’s?“ he
- * tastes until the recipe is rated, then cheers; with the photo question on the card he cheers from
- * the start, a bit smaller.
+ * Maulti cooks during the steps, smaller or gone when many ingredients need the room. On „Wie
+ * war’s?“ he tastes until the recipe is rated, then cheers; with the photo question on the card he
+ * cheers from the start, a bit smaller.
  */
 function maultiLook(step: CookingStep | undefined, hasPhoto: boolean, rating: Rating | undefined) {
-  if (step) return { pose: 'cook', size: cookingSize(step.ingredients.length) } as const;
+  if (step) {
+    const size = cookingSize(step.ingredients.length);
+    return size && ({ pose: 'cook', size } as const);
+  }
   if (!hasPhoto) return { pose: 'cheer', size: 120 } as const;
   return { pose: rating ? 'cheer' : 'taste', size: 150 } as const;
 }
 
 function cookingSize(ingredientCount: number) {
-  if (ingredientCount <= 3) return 150;
-  return ingredientCount <= 5 ? 110 : 60;
+  if (ingredientCount <= 2) return 150;
+  if (ingredientCount === 3) return 110;
+  return ingredientCount <= 5 ? 80 : undefined;
 }
 
 function sheetTitle(servings: number | undefined) {

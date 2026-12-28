@@ -113,6 +113,13 @@ test('cooking mode shows the ingredients a step uses below it', async ({ page })
   await expect(title).toBeVisible();
   // At least one row starts with an amount
   await expect(page.locator('main li').filter({ hasText: /^\D{0,6}[\d¼½¾]/ })).not.toHaveCount(0);
+
+  // A tap on the row ticks it off, and a reload keeps that
+  const firstRow = page.locator('main li').first();
+  await firstRow.click();
+  await expect(firstRow.getByRole('checkbox')).toBeChecked();
+  await page.reload();
+  await expect(firstRow.getByRole('checkbox')).toBeChecked();
 });
 
 test('cooking mode continues at the same step after a reload', async ({ page }) => {

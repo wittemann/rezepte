@@ -126,8 +126,8 @@ describe('CookingMode', () => {
           .click();
       });
     }
-    const row = container.querySelector('main li')!;
-    expect([...row.children].map((cell) => cell.textContent)).toEqual(['200 g', 'Mehl von 400 g']);
+    const row = container.querySelectorAll('main li label > span');
+    expect([...row].map((cell) => cell.textContent)).toEqual(['200 g', 'Mehl von 400 g']);
   });
 
   it('titles the ingredients without servings when the recipe has none', () => {
@@ -171,6 +171,50 @@ describe('CookingMode', () => {
       vi.setSystemTime(Date.now() + 13 * 60 * 60 * 1000);
       reopen();
       expect(label()).toBe('Schritt 1 von 3');
+    });
+  });
+
+  describe('ticking off ingredients', () => {
+    const next = () =>
+      act(() => {
+        [...container.querySelectorAll('button')]
+          .find((button) => button.textContent === 'Weiter')!
+          .click();
+      });
+    const previous = () =>
+      act(() => container.querySelector<HTMLElement>('[aria-label="Voriger Schritt"]')!.click());
+    const checkbox = () => container.querySelector<HTMLInputElement>('main input[type=checkbox]')!;
+
+    it('keeps the tick when leaving the step and reopening cooking mode', () => {
+      renderCooking();
+      next();
+      next();
+      expect(checkbox().checked).toBe(false);
+      act(() => checkbox().click());
+      expect(checkbox().checked).toBe(true);
+
+      previous();
+      next();
+      expect(checkbox().checked).toBe(true);
+
+      render(null, container);
+      renderCooking();
+      expect(checkbox().checked).toBe(true);
+      act(() => checkbox().click());
+      expect(checkbox().checked).toBe(false);
+    });
+
+    it('starts without ticks after „Wie war’s?“', () => {
+      renderCooking();
+      next();
+      next();
+      act(() => checkbox().click());
+      next();
+      render(null, container);
+      renderCooking();
+      next();
+      next();
+      expect(checkbox().checked).toBe(false);
     });
   });
 
