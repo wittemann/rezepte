@@ -16,6 +16,7 @@ import Icon from './Icon.tsx';
 import BottomSheet from './BottomSheet.tsx';
 import PhotoStep from './PhotoStep.tsx';
 import RatingStep from './RatingStep.tsx';
+import StepIngredients from './StepIngredients.tsx';
 import styles from './CookingMode.module.css';
 import { TEXT } from './CookingMode.texts.ts';
 import { TEXT as RATING_TEXT } from './RatingStep.texts.ts';
@@ -143,11 +144,16 @@ export default function CookingMode({
       </header>
 
       <main class={styles.main}>
-        <Maulti {...maultiLook(step !== undefined, hasPhoto, rating.rating)} />
+        <Maulti {...maultiLook(step, hasPhoto, rating.rating)} />
         <section class={styles.card}>
           <h1 class={styles.label}>{label}</h1>
           {step ? (
-            <p class={styles.text}>{step.text}</p>
+            <>
+              <p class={styles.text}>{step.text}</p>
+              {step.ingredients.length > 0 && (
+                <StepIngredients ingredients={step.ingredients} factor={factor} />
+              )}
+            </>
           ) : (
             <RatingStep rating={rating.rating} onPick={rating.pick}>
               {!hasPhoto && (
@@ -215,13 +221,19 @@ export default function CookingMode({
 }
 
 /**
- * Maulti cooks during the steps. On „Wie war’s?“ he tastes until the recipe is rated, then cheers;
- * with the photo question on the card he cheers from the start, a bit smaller.
+ * Maulti cooks during the steps, smaller when many ingredients need the room. On „Wie war’s?“ he
+ * tastes until the recipe is rated, then cheers; with the photo question on the card he cheers from
+ * the start, a bit smaller.
  */
-function maultiLook(cooking: boolean, hasPhoto: boolean, rating: Rating | undefined) {
-  if (cooking) return { pose: 'cook', size: 150 } as const;
+function maultiLook(step: CookingStep | undefined, hasPhoto: boolean, rating: Rating | undefined) {
+  if (step) return { pose: 'cook', size: cookingSize(step.ingredients.length) } as const;
   if (!hasPhoto) return { pose: 'cheer', size: 120 } as const;
   return { pose: rating ? 'cheer' : 'taste', size: 150 } as const;
+}
+
+function cookingSize(ingredientCount: number) {
+  if (ingredientCount <= 3) return 150;
+  return ingredientCount <= 5 ? 110 : 60;
 }
 
 function sheetTitle(servings: number | undefined) {

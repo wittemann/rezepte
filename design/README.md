@@ -164,6 +164,15 @@ Ein Foto direkt auf der Rezeptseite ergänzen, ohne durch den Kochmodus zu gehen
 - Gespeichert: Foto bleibt, Toast „Danke, das Foto ist gespeichert!“. Der Kochmodus fragt danach nicht mehr nach einem Foto.
 - Fehler: Button kommt zurück als „Nochmal versuchen“, darüber „Das Foto konnte nicht gespeichert werden. Versuch es nochmal.“ (14/700).
 
+### 12. Zutaten pro Schritt (Ergänzung 2026-12-28)
+Im Kochmodus stehen unter jedem Schritt die Zutaten, die er braucht. Design-Dateien: `step-ingredients/` (Variante A von zweien).
+
+- In der Schrittkarte zwischen Text und „Wischen für den nächsten Schritt“: Linie 2px `line`, Titel „Dafür brauchst du“ (13/800 `muted`), dann Zeilen wie in der Zutatenliste (Menge fett links, 80px; 16px; gepunktete Linie dazwischen), Zeilenabstand 5px.
+- Mengen für die gewählten Portionen.
+- Teilmenge: „800 g | Mehl von 1 kg“, später „200 g | Mehl Rest von 1 kg“, der Zusatz in `muted`/600. Ist der Rest nicht berechenbar, bleibt die Menge leer.
+- Schritt ohne Zutaten: wie bisher, ohne Titel.
+- Maulti macht Platz: 150px, ab 4 Zutaten 110px, ab 6 Zutaten 60px.
+
 ### 0. Login (vor allen anderen Screens)
 Zweck:
 Einfacher Schutz für Familie und Freunde: ein gemeinsames Passwort, kein Benutzername.
@@ -230,6 +239,7 @@ Bewertung (`screenshots/rating/`): 01 Kochmodus „Wie war’s?“ · 02 Bewertu
 - `rating/`: Screens der Bewertung (Abschnitt 8). Die Rezeptnamen darin sind erfunden. `rating/Maulti.dc.html` ist eine Kopie von `Maskottchen.dc.html` für die Imports dort.
 - `bring/`: Screens der Einkaufsliste (Abschnitt 9). Die Zutaten darin sind erfunden. `bring/Sheet.dc.html` ist klickbar (Häkchen, „Alle“/„Keine“); die übrigen Dateien zeigen Zustände des Sheets bzw. der Seite.
 - `share/`: Screen zum Teilen (Abschnitt 10). Die Zutaten darin sind erfunden. `share/Seite.dc.html` ist klickbar (Tippen auf Teilen zeigt den Kopier-Toast), Tweaks für Toast und Dunkelmodus. Entstanden als Design-Canvas in Claude, nicht im Claude-Design-Projekt.
+- `step-ingredients/`: Kochmodus mit Zutaten pro Schritt (Abschnitt 12). Schritte und Zutaten darin sind erfunden. Entstanden als Design-Canvas in Claude, nicht im Claude-Design-Projekt.
 - `Kochbuch Clickdummy.dc.html`: Präsentations-Canvas mit iPhone-Rahmen.
 - `support.js`: Laufzeit für die Prototyp-Dateien (nicht übernehmen).
 - `data/rezepte.json`: aus dem CSV aufbereitete Rezepte inkl. `mahlzeit`.

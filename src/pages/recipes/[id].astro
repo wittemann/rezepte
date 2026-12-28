@@ -28,7 +28,7 @@ const recipe = await getById(
 if (!recipe) Astro.response.status = 404;
 // Set by the edit form after saving
 const justSaved = Astro.url.searchParams.has(SAVED_PARAM);
-const steps = recipe ? cookingSteps(recipe.method) : [];
+const steps = recipe ? cookingSteps(recipe.method, recipe.ingredients) : [];
 // For „Rezept teilen“: original servings, so it doesn't depend on the stepper (ADR 0015)
 const shareText = recipe ? buildShareText(recipe) : '';
 ---

@@ -131,6 +131,7 @@ The app keeps a copy of the recipe table ([ADR 0003](../decisions/0003-rendering
 - Steps numbered `1.`, `2.`, … one step per paragraph
 - A line ending in `:` starts a section: `Teig:`. Numbering may restart per section
 - Paragraphs after the last numbered step are shown as a hint
+- Cooking mode finds a step's ingredients by name (`step-ingredients.ts`): use the names from Zutaten, and `80 % des Mehls`, `die Hälfte der Butter`, `das restliche Mehl` for parts. With the same ingredient in several groups, name the sections like the groups (`Teig:` for `Für den Teig:`)
 - Empty = the recipe is an idea ("Noch ohne Anleitung") and invites completing it
 
 ## Validation

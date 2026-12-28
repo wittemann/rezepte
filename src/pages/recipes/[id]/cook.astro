@@ -15,7 +15,7 @@ const recipe = await getById(
   { token: AIRTABLE_TOKEN, baseId: AIRTABLE_BASE_ID },
   Astro.params.id ?? '',
 );
-const steps = recipe ? cookingSteps(recipe.method) : [];
+const steps = recipe ? cookingSteps(recipe.method, recipe.ingredients) : [];
 const chosenServings = parseServings(Astro.url.searchParams.get(SERVINGS_PARAM));
 
 if (recipe && steps.length === 0) return Astro.redirect(`/recipes/${recipe.id}`);

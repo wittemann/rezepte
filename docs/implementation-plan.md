@@ -248,6 +248,15 @@ For recipes without a photo, without going through cooking mode first. Design: `
 - [x] Button in the header card: pick, upload, photo in its place; cooking mode then doesn't ask again · `opus`
 - [x] E2E: a failed save brings the button back (read-only) · `opus`
 
+## 18. Ingredients per cooking step
+
+Cooking mode shows below each step what it uses, so nobody has to remember the amounts. Design: `design/README.md`, section „12. Zutaten pro Schritt“.
+
+- [x] Design, handoff in `design/step-ingredients/`; variant chosen by the project owner
+- [x] Pure function: steps + ingredients → ingredients per step, with parts („80 % des Mehls“, „das restliche Mehl“), with unit tests · `opus`
+- [x] Rows below the step text, scaled to the chosen servings; Maulti shrinks for long lists · `opus`
+- [x] E2E: a step shows its ingredients (read-only) · `opus`
+
 ## Later (not v1)
 
 See "Later" in [01-requirements](specs/01-requirements.md): logout button, offline use, a lighter outline for Maulti in dark mode.

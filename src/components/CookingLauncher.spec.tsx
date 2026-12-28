@@ -36,7 +36,7 @@ function renderLauncher(hasPhoto: boolean) {
         recipeHref={RECIPE_HREF}
         cookHref={COOK_HREF}
         hasPhoto={hasPhoto}
-        steps={[{ text: 'Zwiebeln würfeln.' }]}
+        steps={[{ text: 'Zwiebeln würfeln.', ingredients: [] }]}
         ingredients={parseIngredients('200 g Mehl')}
         servings={4}
       />,

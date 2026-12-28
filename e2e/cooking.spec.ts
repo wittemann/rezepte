@@ -5,6 +5,7 @@ import { TEXT } from '../src/components/CookingMode.texts.ts';
 import { TEXT as COOK_BUTTON_TEXT } from '../src/components/CookButton.texts.ts';
 import { TEXT as INGREDIENTS_TEXT } from '../src/components/Ingredients.texts.ts';
 import { TEXT as RATING_STEP_TEXT } from '../src/components/RatingStep.texts.ts';
+import { TEXT as STEP_INGREDIENTS_TEXT } from '../src/components/StepIngredients.texts.ts';
 import { login } from './login.ts';
 
 /**
@@ -97,4 +98,19 @@ test('cooking mode shows the ingredients for the servings chosen on the recipe p
   await expect(
     page.getByRole('heading', { name: `${TEXT.ingredients} · ${chosen} ` }),
   ).toBeVisible();
+});
+
+test('cooking mode shows the ingredients a step uses below it', async ({ page }) => {
+  await login(page);
+  const cookable = await findCookableRecipe(page, [INGREDIENTS_TEXT.moreServings]);
+  await page.goto(`/recipes/${cookable}/cook`);
+  await page.waitForLoadState('networkidle');
+
+  // Not every step uses ingredients: go on until one does
+  const title = page.getByRole('heading', { name: STEP_INGREDIENTS_TEXT.title });
+  const next = page.getByRole('button', { name: TEXT.next });
+  while (!(await title.isVisible()) && (await next.isVisible())) await next.click();
+  await expect(title).toBeVisible();
+  // At least one row starts with an amount
+  await expect(page.locator('main li').filter({ hasText: /^\D{0,6}[\d¼½¾]/ })).not.toHaveCount(0);
 });

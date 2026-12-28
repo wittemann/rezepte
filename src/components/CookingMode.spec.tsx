@@ -3,7 +3,9 @@ import { render } from 'preact';
 import { act } from 'preact/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Rating } from '../lib/recipes/fields.ts';
+import { cookingSteps } from '../lib/recipes/cooking-steps.ts';
 import { parseIngredients } from '../lib/recipes/ingredients.ts';
+import { parseMethod } from '../lib/recipes/method.ts';
 import CookingMode from './CookingMode.tsx';
 
 const addPhoto = vi.hoisted(() => vi.fn());
@@ -12,12 +14,13 @@ vi.mock('astro:actions', () => ({ actions: { addPhoto, setRating } }));
 const resizePhoto = vi.hoisted(() => vi.fn());
 vi.mock('./resize-photo.ts', () => ({ resizePhoto }));
 
-const steps = [
-  { text: 'Zwiebeln würfeln.' },
-  { text: 'Teig 10 Minuten ruhen lassen.', section: 'Teig' },
-  { text: 'Backen.', section: 'Teig' },
-];
 const ingredients = parseIngredients(['Für den Teig:', '200 g Mehl', 'Salz'].join('\n'));
+const steps = cookingSteps(
+  parseMethod(
+    '1. Zwiebeln würfeln.\nTeig:\n2. Teig 10 Minuten ruhen lassen.\n3. Mit der Hälfte des Mehls bestäuben.',
+  ),
+  ingredients,
+);
 
 let container: HTMLElement;
 
@@ -112,6 +115,20 @@ describe('CookingMode', () => {
     expect([...sheet.querySelectorAll('li')][1].textContent).toBe('100 gMehl');
   });
 
+  it('shows the ingredients of a step below it, scaled to the chosen servings', () => {
+    renderCooking(4, true, undefined, 8);
+    expect(container.querySelector('main ul')).toBeNull();
+    for (let step = 0; step < 2; step++) {
+      act(() => {
+        [...container.querySelectorAll('button')]
+          .find((button) => button.textContent === 'Weiter')!
+          .click();
+      });
+    }
+    const row = container.querySelector('main li')!;
+    expect([...row.children].map((cell) => cell.textContent)).toEqual(['200 g', 'Mehl von 400 g']);
+  });
+
   it('titles the ingredients without servings when the recipe has none', () => {
     renderCooking();
     expect(container.querySelector('dialog h2')?.textContent).toBe('Zutaten');
@@ -160,7 +177,7 @@ describe('CookingMode', () => {
       renderCooking();
       click('Weiter');
       click('Weiter');
-      expect(stepText()).toBe('Backen.');
+      expect(stepText()).toBe('Mit der Hälfte des Mehls bestäuben.');
       click('Weiter');
       expect(container.textContent).toContain('Wie war’s?');
       expect(button('Weiter')).toBeUndefined();
