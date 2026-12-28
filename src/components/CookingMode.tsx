@@ -2,7 +2,7 @@
 // and the ingredients in a sheet, without tab bar. The last step asks for the rating, and for a
 // photo if the recipe has none („Wie war’s?“). Usually opened on the recipe page by
 // CookingLauncher; on its own page (/cook) when loaded directly.
-import { useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { CookingStep } from '../lib/recipes/cooking-steps.ts';
 import type { Rating } from '../lib/recipes/fields.ts';
 import type { IngredientLine } from '../lib/recipes/ingredients.ts';
@@ -83,6 +83,9 @@ export default function CookingMode({
   const maulti = maultiLook(step, hasPhoto, rating.rating);
   const finished = rating.rating !== undefined || photo.status === 'saved';
 
+  // A step always starts at its top, also after scrolling through a long ingredient list
+  useLayoutEffect(() => window.scrollTo(0, 0), [stepIndex]);
+
   function handleClose(event: MouseEvent) {
     if (!onClose) return; // a page of its own: the link loads the recipe page
     event.preventDefault();
@@ -140,35 +143,35 @@ export default function CookingMode({
         </button>
       </header>
 
-      <main class={styles.main}>
+      <main class={`${styles.main} ${step?.ingredients.length ? styles.withIngredients : ''}`}>
         {maulti && <Maulti {...maulti} />}
         <section class={styles.card}>
-          <h1 class={styles.label}>{label}</h1>
-          {step ? (
-            <>
+          <div class={styles.step}>
+            <h1 class={styles.label}>{label}</h1>
+            {step ? (
               <p class={styles.text}>{step.text}</p>
-              {step.ingredients.length > 0 && (
-                // The key gives each step its own rows: a mouse swipe that starts and ends on a
-                // row would otherwise tick the next step's row in its place
-                <StepIngredients
-                  key={stepIndex}
-                  ingredients={step.ingredients}
-                  factor={factor}
-                  isTicked={isTicked}
-                  onToggle={toggleTicked}
-                />
-              )}
-            </>
-          ) : (
-            <RatingStep rating={rating.rating} onPick={rating.pick}>
-              {!hasPhoto && (
-                <PhotoStep
-                  status={photo.status}
-                  previewUrl={photo.previewUrl}
-                  onPick={photo.upload}
-                />
-              )}
-            </RatingStep>
+            ) : (
+              <RatingStep rating={rating.rating} onPick={rating.pick}>
+                {!hasPhoto && (
+                  <PhotoStep
+                    status={photo.status}
+                    previewUrl={photo.previewUrl}
+                    onPick={photo.upload}
+                  />
+                )}
+              </RatingStep>
+            )}
+          </div>
+          {step && step.ingredients.length > 0 && (
+            // The key gives each step its own rows: a mouse swipe that starts and ends on a
+            // row would otherwise tick the next step's row in its place
+            <StepIngredients
+              key={stepIndex}
+              ingredients={step.ingredients}
+              factor={factor}
+              isTicked={isTicked}
+              onToggle={toggleTicked}
+            />
           )}
           {!isLast && <p class={styles.swipeHint}>{TEXT.swipeHint}</p>}
         </section>

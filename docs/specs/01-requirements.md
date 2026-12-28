@@ -76,6 +76,7 @@ v1 scope decided from the design handoff (2026-09-26). Screen details: `design/R
 ## Non-functional
 
 - **Mobile-first**, focus iPhone, usable with one hand in the kitchen; desktop works too
+- **Phone held sideways:** cooking mode and the recipe page use two columns; the other pages keep one
 - **Fast enough on mobile:** a page shows within about 1 s on 4G. Airtable latency is the main factor
 - **Free tier only:** Vercel Hobby and Airtable's free plan
 - **Security:** everything behind login; no secrets in the repo (see [04-auth](04-auth.md), [06-deployment](06-deployment.md))

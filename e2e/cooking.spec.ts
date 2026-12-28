@@ -138,3 +138,26 @@ test('cooking mode continues at the same step after a reload', async ({ page }) 
   await page.reload();
   await expect(stepLabel).toHaveText(/^Schritt 2 von/);
 });
+
+test('with the phone held sideways, a step and its ingredients sit side by side', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await login(page);
+  const cookable = await findCookableRecipe(page, [INGREDIENTS_TEXT.moreServings]);
+  await page.goto(`/recipes/${cookable}/cook`);
+  await page.waitForLoadState('networkidle');
+
+  const title = page.getByRole('heading', { name: STEP_INGREDIENTS_TEXT.title });
+  const next = page.getByRole('button', { name: TEXT.next });
+  while (!(await title.isVisible()) && (await next.isVisible())) {
+    await expect(next).toBeInViewport({ ratio: 1 }); // without scrolling
+    await next.click();
+  }
+  const label = await page.getByRole('heading', { level: 1 }).boundingBox();
+  const ingredients = await title.boundingBox();
+  expect(ingredients!.x).toBeGreaterThan(label!.x + label!.width - 1);
+  expect(Math.abs(ingredients!.y - label!.y)).toBeLessThan(5);
+  // Maulti makes room for the ingredients
+  await expect(page.locator('main > svg').filter({ visible: true })).toHaveCount(0);
+});

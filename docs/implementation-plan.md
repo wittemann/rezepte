@@ -260,6 +260,14 @@ Cooking mode shows below each step what it uses, so nobody has to remember the a
 - [x] Continue at the same step after closing or reloading, with an E2E test · `opus`
 - [x] Tick off a step's ingredients: design, checkboxes, remembered with the step, E2E · `opus`
 
+## 19. Phone held sideways
+
+Design: `design/README.md`, section „13. Querformat“.
+
+- [x] Design, handoff in `design/landscape/`
+- [x] Cooking mode: one bar on top, step left, ingredients right, with an E2E test · `opus`
+- [ ] Check on the iPhone, in Safari and the home-screen app **(owner)**
+
 ## Later (not v1)
 
 See "Later" in [01-requirements](specs/01-requirements.md): logout button, offline use, a lighter outline for Maulti in dark mode.

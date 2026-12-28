@@ -23,7 +23,7 @@ if (!recipe) Astro.response.status = 404;
 ---
 
 {recipe ? (
-  <Base title={recipe.title}>
+  <Base title={recipe.title} wideLandscape>
     <CookingMode
       client:load
       recipeId={recipe.id}

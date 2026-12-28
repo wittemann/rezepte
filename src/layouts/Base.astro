@@ -9,9 +9,11 @@ type Props = {
   title: string;
   /** Shows the tab bar with this tab highlighted; leave out on pages without it (login) */
   activeTab?: TabId;
+  /** Uses the full width of a phone held sideways, for pages with a two-column layout there */
+  wideLandscape?: boolean;
 };
 
-const { title, activeTab } = Astro.props;
+const { title, activeTab, wideLandscape = false } = Astro.props;
 ---
 
 <html lang="de">
@@ -36,7 +38,7 @@ const { title, activeTab } = Astro.props;
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-body" preload />
   </head>
-  <body>
+  <body data-wide-landscape={wideLandscape || undefined}>
     <slot />
     {activeTab && <TabBar active={activeTab} />}
   </body>

@@ -14,6 +14,7 @@ The visual design is created in **Claude Design**. This spec describes how it be
 - **Addition (2026-11-03): share a recipe.** Section 10 in `design/README.md`, screen in `design/share/` (no screenshots), brief in `docs/design-briefs/share.md`. Made as a Design canvas in Claude (two variants, the project owner chose A: round button next to „Auf die Einkaufsliste“). No new tokens or poses
 - **Addition (2026-12-22): add a photo on the recipe page.** Section 11 in `design/README.md`, screens in `design/photo/` (no screenshots). Made as a Design canvas in Claude (two variants, the project owner chose A: dashed button where the photo goes). Adds the token `sunk-on-pastel`, no new poses
 - **Addition (2026-12-28): ingredients per cooking step.** Section 12 in `design/README.md`, screens in `design/step-ingredients/` (no screenshots). Made as a Design canvas in Claude (two variants, the project owner chose A: rows like in the ingredients list), then with checkboxes to tick off (again two variants, chosen: boxes like in the Bring! sheet). No new tokens or poses
+- **Addition (2026-12-28): phone held sideways.** Section 13 in `design/README.md`, screens in `design/landscape/` (no screenshots). Made as a Design canvas in Claude. No new tokens (four get other values) or poses
 - `design/` is excluded from Prettier, ESLint and type checking; it's reference material, not app code
 
 ## Process

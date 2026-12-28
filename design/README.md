@@ -174,6 +174,15 @@ Im Kochmodus stehen unter jedem Schritt die Zutaten, die er braucht. Design-Date
 - Schritt ohne Zutaten: wie bisher, ohne Titel.
 - Maulti macht Platz: 150px, bei 3 Zutaten 110px, ab 4 Zutaten 80px, ab 6 Zutaten ohne Maulti.
 
+### 13. Querformat (iPhone quer gehalten)
+Gilt nur für breite und sehr niedrige Bildschirme (ab 560px breit, höchstens 500px hoch). Tablets und Desktop bleiben bei der schmalen Spalte. Design-Dateien: `landscape/`.
+
+- **Kochmodus:** volle Breite. Oben eine Leiste mit Schließen, Punkten, „Zutaten“, Zurück und „Weiter“ (46px hoch), bleibt beim Scrollen stehen. Darunter die Karte: links der Schritt, rechts hinter einer Linie (2px `line`) die Zutaten zum Abhaken. Bei langen Listen bleibt der Text stehen. Kein Hinweis zum Wischen.
+- **Schritt ohne Zutaten und „Wie war’s?“:** Maulti links neben der Karte, sonst ohne Maulti.
+- **Rezeptseite:** volle Breite. Kopfkarte mit Foto links (160px hoch) und Titel rechts (ohne Foto umgekehrt: Titel links, „Foto hinzufügen“ über Maulti rechts), darunter Zutaten links, „So geht’s“ und Notizen rechts. „Los, wir kochen!“ kleiner (54px) unten rechts.
+- **Andere Seiten:** bleiben eine Spalte. Die Tab-Leiste ist flacher (48px), Text neben dem Symbol.
+- **Sheets:** dürfen fast die ganze Höhe nutzen.
+
 ### 0. Login (vor allen anderen Screens)
 Zweck:
 Einfacher Schutz für Familie und Freunde: ein gemeinsames Passwort, kein Benutzername.
@@ -241,6 +250,7 @@ Bewertung (`screenshots/rating/`): 01 Kochmodus „Wie war’s?“ · 02 Bewertu
 - `bring/`: Screens der Einkaufsliste (Abschnitt 9). Die Zutaten darin sind erfunden. `bring/Sheet.dc.html` ist klickbar (Häkchen, „Alle“/„Keine“); die übrigen Dateien zeigen Zustände des Sheets bzw. der Seite.
 - `share/`: Screen zum Teilen (Abschnitt 10). Die Zutaten darin sind erfunden. `share/Seite.dc.html` ist klickbar (Tippen auf Teilen zeigt den Kopier-Toast), Tweaks für Toast und Dunkelmodus. Entstanden als Design-Canvas in Claude, nicht im Claude-Design-Projekt.
 - `step-ingredients/`: Kochmodus mit Zutaten pro Schritt (Abschnitt 12). Schritte und Zutaten darin sind erfunden. Entstanden als Design-Canvas in Claude, nicht im Claude-Design-Projekt.
+- `landscape/`: Querformat (Abschnitt 13). Rezepte darin sind erfunden. Entstanden als Design-Canvas in Claude, nicht im Claude-Design-Projekt.
 - `Kochbuch Clickdummy.dc.html`: Präsentations-Canvas mit iPhone-Rahmen.
 - `support.js`: Laufzeit für die Prototyp-Dateien (nicht übernehmen).
 - `data/rezepte.json`: aus dem CSV aufbereitete Rezepte inkl. `mahlzeit`.

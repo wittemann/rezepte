@@ -94,6 +94,12 @@
   box-shadow: var(--shadow-l);
 }
 
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
 .swipeHint {
   color: var(--muted);
   font-size: var(--font-size-min);
@@ -188,4 +194,111 @@
 .rest {
   flex: 1;
   min-width: 0;
+}
+
+/*
+ * Phone held sideways (design/README.md, "Querformat"): one bar on top with all buttons, below it
+ * the step on the left and its ingredients on the right. The bar and the step's text stay in view
+ * while a long ingredient list scrolls.
+ */
+@media (min-width: 560px) and (max-height: 500px) {
+  .page {
+    --bar-height: calc(var(--content-top) + var(--button-height-outline) + 2 * var(--space-xs));
+
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1fr) auto;
+  }
+
+  /* Both halves of the bar reach to the top edge, so nothing shows above them while scrolling */
+  .header,
+  .footer {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    align-items: center;
+    gap: var(--space-s);
+    height: var(--bar-height);
+    margin-top: calc(-1 * var(--content-top));
+    padding: var(--content-top) 1px 0; /* 1px: see .footer */
+    background: var(--bg);
+  }
+
+  .header {
+    grid-area: 1 / 1;
+    padding-left: var(--space-m);
+  }
+
+  .footer {
+    grid-area: 1 / 2;
+    margin-left: -1px; /* overlaps .header: no gap at fractional widths */
+    padding-right: var(--space-m);
+    padding-left: var(--space-s);
+  }
+
+  .progress {
+    flex: 1;
+  }
+
+  .previous,
+  .next {
+    height: var(--button-height-outline);
+    border: var(--border);
+    box-shadow: var(--shadow-s);
+  }
+
+  .previous {
+    width: var(--button-height-outline);
+    box-shadow: none;
+  }
+
+  .next {
+    padding: 0 1.75rem; /* 28px */
+    font-size: 1.125rem; /* 18px */
+  }
+
+  .main {
+    grid-area: 2 / 1 / auto / span 2;
+    container-type: inline-size; /* for the two columns below */
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-xl);
+    padding: var(--space-xxs) var(--space-m) max(var(--safe-bottom), var(--space-m));
+  }
+
+  /* Maulti, next to the card; the ingredients need his place */
+  .main > svg {
+    flex: none;
+  }
+
+  .withIngredients > svg {
+    display: none !important; /* Maulti sets display inline */
+  }
+
+  .card {
+    flex: 1;
+    align-self: flex-start;
+    min-width: 0;
+    margin-top: 0;
+    padding: var(--sheet-padding) var(--space-page);
+  }
+
+  .swipeHint {
+    display: none;
+  }
+
+  /* Two columns while both have room; with very large text, the ingredients stay below the step */
+  @container (min-width: 34rem) {
+    .card {
+      flex-direction: row;
+      gap: var(--space-page);
+    }
+
+    .step {
+      position: sticky;
+      top: calc(var(--bar-height) + var(--space-xs));
+      flex: 1;
+      align-self: flex-start;
+      min-width: 0;
+    }
+  }
 }
