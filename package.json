@@ -58,6 +58,19 @@
   "overrides": {
     "@vercel/cli-config": {
       "zod": "$zod"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.0.2"
+    },
+    "@vercel/routing-utils": {
+      "path-to-regexp": "6.3.0"
+    },
+    "vite-prerender-plugin": {
+      "node-html-parser": "^9.0.24"
+    },
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
     }
   }
 }
