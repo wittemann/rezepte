@@ -22,6 +22,7 @@ import { TEXT } from './CookingMode.texts.ts';
 import { TEXT as RATING_TEXT } from './RatingStep.texts.ts';
 import Maulti from './Maulti.tsx';
 import Toast from './Toast.tsx';
+import { useCookingStep } from './use-cooking-step.ts';
 import { usePhotoUpload } from './use-photo-upload.ts';
 import { useRating } from './use-rating.ts';
 import { useWakeLock } from './use-wake-lock.ts';
@@ -63,12 +64,12 @@ export default function CookingMode({
   onClose,
 }: Props) {
   useWakeLock();
-  const [stepIndex, setStepIndex] = useState(0);
   const [ingredientsOpen, setIngredientsOpen] = useState(false);
   const swipeStartRef = useRef<number>();
   const photo = usePhotoUpload(recipeId);
   const rating = useRating(recipeId, initialRating);
   const stepCount = steps.length + 1; // the cooking steps and „Wie war’s?“
+  const { stepIndex, goToPrevious, goToNext } = useCookingStep(recipeId, stepCount);
   const isFirst = stepIndex === 0;
   const isLast = stepIndex === stepCount - 1;
   const step = isLast ? undefined : steps[stepIndex];
@@ -82,14 +83,6 @@ export default function CookingMode({
     if (!onClose) return; // a page of its own: the link loads the recipe page
     event.preventDefault();
     onClose(photo.status === 'saved' || rating.rating !== initialRating);
-  }
-
-  function goToPrevious() {
-    setStepIndex((index) => Math.max(0, index - 1));
-  }
-
-  function goToNext() {
-    setStepIndex((index) => Math.min(stepCount - 1, index + 1));
   }
 
   function handlePointerDown(event: PointerEvent) {

@@ -25,6 +25,7 @@ const steps = cookingSteps(
 let container: HTMLElement;
 
 beforeEach(() => {
+  localStorage.clear();
   addPhoto.mockReset();
   setRating.mockReset();
   resizePhoto.mockReset();
@@ -132,6 +133,45 @@ describe('CookingMode', () => {
   it('titles the ingredients without servings when the recipe has none', () => {
     renderCooking();
     expect(container.querySelector('dialog h2')?.textContent).toBe('Zutaten');
+  });
+
+  describe('continuing where it was closed', () => {
+    const label = () => container.querySelector('h1')!.textContent;
+    const next = () =>
+      act(() => {
+        [...container.querySelectorAll('button')]
+          .find((button) => button.textContent === 'Weiter')!
+          .click();
+      });
+    const reopen = () => {
+      render(null, container);
+      renderCooking();
+    };
+
+    afterEach(() => vi.useRealTimers());
+
+    it('opens at the step where it was closed', () => {
+      renderCooking();
+      next();
+      reopen();
+      expect(label()).toBe('Schritt 2 von 3 · Teig');
+    });
+
+    it('starts over after „Wie war’s?“', () => {
+      renderCooking();
+      toLastStep();
+      reopen();
+      expect(label()).toBe('Schritt 1 von 3');
+    });
+
+    it('starts over after half a day', () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      renderCooking();
+      next();
+      vi.setSystemTime(Date.now() + 13 * 60 * 60 * 1000);
+      reopen();
+      expect(label()).toBe('Schritt 1 von 3');
+    });
   });
 
   describe('moving between steps', () => {

@@ -114,3 +114,20 @@ test('cooking mode shows the ingredients a step uses below it', async ({ page })
   // At least one row starts with an amount
   await expect(page.locator('main li').filter({ hasText: /^\D{0,6}[\d¼½¾]/ })).not.toHaveCount(0);
 });
+
+test('cooking mode continues at the same step after a reload', async ({ page }) => {
+  await login(page);
+  const cookable = await findCookableRecipe(page);
+  await page.goto(`/recipes/${cookable}/cook`);
+  await page.waitForLoadState('networkidle');
+
+  const stepLabel = page.getByRole('heading', { level: 1 });
+  await expect(stepLabel).toHaveText(/^Schritt 1 von \d+/);
+  const stepCount = Number(/von (\d+)/.exec((await stepLabel.textContent()) ?? '')?.[1]);
+  test.skip(stepCount < 2, 'The first recipe has a single step');
+
+  await page.getByRole('button', { name: TEXT.next }).click();
+  await expect(stepLabel).toHaveText(/^Schritt 2 von/);
+  await page.reload();
+  await expect(stepLabel).toHaveText(/^Schritt 2 von/);
+});

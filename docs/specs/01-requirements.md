@@ -50,6 +50,7 @@ v1 scope decided from the design handoff (2026-09-26). Screen details: `design/R
 
 - One step at a time, swipe or buttons, progress dots, ingredients sheet
 - Below each step, the ingredients it uses with their amounts for the chosen servings, found by name in the step's text. Shown at the first step that uses them; when it isn't clear which line is meant, left out (the sheet has them all)
+- Closed or reloaded midway, it continues at the same step: remembered on the device for 12 hours, until „Wie war’s?“
 - Screen stays on (Screen Wake Lock API)
 - No timers: set them with Siri, Alexa or the Clock app ([ADR 0012](../decisions/0012-pwa-and-timers.md))
 - Last step „Wie war’s?“: rate the recipe. If it has no photo, the same screen asks for one: take a photo, resize in the browser, upload to Airtable ([ADR 0005](../decisions/0005-image-handling.md))
