@@ -2,6 +2,7 @@
 // no recipe data (the repo is public).
 import { test, expect } from '@playwright/test';
 import { TEXT as CAROUSEL_TEXT } from '../src/components/SuggestionCarousel.texts.ts';
+import { TEXT as TAB_BAR_TEXT } from '../src/components/TabBar.texts.ts';
 import { TEXT as LIST_TEXT } from '../src/pages/recipes/_index.texts.ts';
 import { TEXT } from '../src/pages/_index.texts.ts';
 import { login } from './login.ts';
@@ -51,4 +52,21 @@ test('a category on the start page opens the filtered recipe list', async ({ pag
   await page.locator('a[href^="/recipes?category="]').first().click();
   await expect(page).toHaveURL(/\/recipes\?category=/);
   await expect(page.getByRole('heading', { level: 1, name: LIST_TEXT.title })).toBeVisible();
+});
+
+test('with the phone held sideways, the suggestions show next to the choice', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await login(page);
+  await page.goto('/?meal=lunch-dinner&time=much');
+
+  const card = page.locator('[data-suggestion-id]').first();
+  await expect(card).toBeInViewport({ ratio: 1 }); // without scrolling
+  const tiles = await page.getByRole('navigation', { name: TEXT.meals }).boundingBox();
+  const cardBox = await card.boundingBox();
+  expect(cardBox!.x).toBeGreaterThan(tiles!.x + tiles!.width);
+  // The floating tab bar doesn't cover the card
+  const tabBar = await page
+    .getByRole('navigation', { name: TAB_BAR_TEXT.navigation })
+    .boundingBox();
+  expect(cardBox!.y + cardBox!.height).toBeLessThan(tabBar!.y);
 });

@@ -180,6 +180,7 @@ Gilt nur für breite und sehr niedrige Bildschirme (ab 560px breit, höchstens 5
 - **Kochmodus:** volle Breite. Oben eine Leiste mit Schließen, Punkten, „Zutaten“, Zurück und „Weiter“ (46px hoch), bleibt beim Scrollen stehen. Darunter die Karte: links der Schritt, rechts hinter einer Linie (2px `line`) die Zutaten zum Abhaken. Bei langen Listen bleibt der Text stehen. Kein Hinweis zum Wischen.
 - **Schritt ohne Zutaten und „Wie war’s?“:** Maulti links neben der Karte, sonst ohne Maulti.
 - **Rezeptseite:** volle Breite. Kopfkarte mit Foto links (160px hoch) und Titel rechts (ohne Foto umgekehrt: Titel links, „Foto hinzufügen“ über Maulti rechts), darunter Zutaten links, „So geht’s“ und Notizen rechts. „Los, wir kochen!“ kleiner (54px) unten rechts.
+- **Start:** volle Breite. Links Begrüßung (Maulti 64px), Mahlzeit und Zeit (Trefferzahl rechts neben „Wie viel Zeit?“, Auswahl darunter in voller Spaltenbreite), rechts die Vorschläge; die Karten laufen bis zum Bildschirmrand und blenden links weich aus. Darunter Favoriten links, Stöbern rechts.
 - **Andere Seiten:** bleiben eine Spalte. Die Tab-Leiste ist flacher (48px), Text neben dem Symbol.
 - **Sheets:** dürfen fast die ganze Höhe nutzen.
 
