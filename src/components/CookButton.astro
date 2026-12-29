@@ -1,7 +1,8 @@
 ---
 // "Los, wir kochen!": the call to action that stays at the bottom of the recipe page and starts
-// cooking mode (design/README.md, "Rezept-Detail"). It floats within the app column like the tab
-// bar; a spacer keeps the end of the page from hiding behind it.
+// cooking mode (design/README.md, "Rezept-Detail"). Must come last in a flex column that is at
+// least as high as the window. Sticky, not fixed: iOS left the fixed button in the middle of the
+// screen (docs/bugs.md).
 import Button from './Button.astro';
 import { TEXT } from './CookButton.texts.ts';
 
@@ -21,31 +22,32 @@ const { href } = Astro.props;
 </div>
 
 <style>
+  /* Space between the end of the page and the button */
   .spacer {
-    /* Button, its distance from the edge and spare room (130px in the design, with the 62px button) */
-    height: calc(var(--button-height-large) + var(--space-xl) + 3.25rem + var(--safe-bottom));
+    flex: none;
+    height: 4.5rem; /* 72px */
   }
 
   .dock {
-    position: fixed;
-    left: max(var(--safe-left), var(--space-xl));
-    right: max(var(--safe-right), var(--space-xl));
-    bottom: calc(var(--safe-bottom) + var(--space-xl));
-    max-width: calc(var(--app-max-width) - 2 * var(--space-xl));
-    margin: 0 auto;
+    --dock-bottom: calc(var(--safe-bottom) + var(--space-xl));
+    position: sticky;
+    bottom: var(--dock-bottom);
+    /* On a short page, down to the bottom of the window */
+    margin: auto var(--space-xl) 0;
+    /* At the end of the page it rests where it floats: takes back the page's bottom padding */
+    margin-bottom: calc(var(--dock-bottom) - var(--space-page));
   }
 
   /* Phone held sideways: smaller and in the corner, so it covers less (design/README.md, "Querformat") */
   @media (min-width: 560px) and (max-height: 500px) {
     .dock {
       --button-height-large: var(--button-height-medium);
-      right: calc(var(--safe-right) + var(--space-xl));
-      bottom: calc(var(--safe-bottom) + var(--space-xxs));
-      left: auto;
+      --dock-bottom: calc(var(--safe-bottom) + var(--space-xxs));
+      align-self: flex-end;
     }
 
     .spacer {
-      height: calc(var(--button-height-medium) + 2 * var(--space-xl) + var(--safe-bottom));
+      height: 2.875rem; /* 46px */
     }
   }
 </style>
